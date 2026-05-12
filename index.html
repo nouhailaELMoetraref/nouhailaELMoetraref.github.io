@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Nouhaila EL Moetaref</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f6f2;
+      --surface2: #efefeb;
+      --border: rgba(0,0,0,0.08);
+      --accent: #E74C3C;
+      --accent2: #ff9500;
+      --accent3: #0055ff;
+      --accent4: #00c28e;
+      --text: #0a0a0a;
+      --muted: #666;
+      --radius: 16px;
+      --font-head: 'Syne', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+      background: rgba(255,77,0,0.07);
+      text-decoration: none;
+    }
+
+    /* ── Layout ── */
+    main { padding-top: 72px; }
+
+    section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 80px 32px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 40px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.4;
+    }
+
+    h2.section-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.1;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 52px;
+      letter-spacing: -0.03em;
+    }
+
+    /* ── Hero ── */
+    #hero {
+  min-height: 100vh;
+  padding: 40px 32px 80px;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 32px 80px;
+      max-width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #three-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 60px;
+      align-items: flex-end;
+    }
+
+    @media (max-width: 700px) {
+      .hero-content { grid-template-columns: 1fr; }
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid rgba(255,77,0,0.2);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      width: fit-content;
+    }
+
+    .hero-tag .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    .hero-text h1 {
+      font-family: var(--font-head);
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .hero-text h1 .name-accent {
+      color: var(--accent);
+      display: block;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.85em;
+      background: var(--accent);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.8s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 32px;
+      max-width: 480px;
+    }
+
+    .hero-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .contact-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255,77,0,0.12);
+    }
+
+   .hero-photo-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.hero-photo-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+.photo-badge{
+  position: absolute;
+  bottom: -20px;   /* ⬅️ نزلها لتحت (حوالي 2cm تقريباً) */
+  left: 50%;
+  transform: translateX(-50%);
+
+  background: rgba(255, 77, 0, 0.9);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  backdrop-filter: blur(6px);
+
+  z-index: 5;
+}
+.hero-photo-wrap{
+  position: relative;
+  flex-shrink: 0;
+  transform: translateY(-28px); /* ⬅️ طلّع الصورة لفوق */
+}
+.hero-photo {
+  width: 320px;
+  height: 300px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;   /* 👈 أهم سطر */
+  display: block;
+}
+    /* ── À Propos ── */
+    #about {
+      background: var(--text);
+      color: #fff;
+      border-radius: 28px;
+      max-width: 960px;
+    }
+
+    #about .section-label { color: var(--accent2); }
+    #about h2.section-title { color: #fff; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    @media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; } }
+
+    .about-bio { font-size: 1rem; color: rgba(255,255,255,0.65); line-height: 1.85; }
+
+    .about-facts { display: flex; flex-direction: column; gap: 12px; }
+
+    .fact-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      transition: background 0.2s;
+    }
+
+    .fact-card:hover { background: rgba(255,255,255,0.1); }
+
+    .fact-card .label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .fact-card .value {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* ── Compétences ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .skill-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: all 0.2s;
+    }
+
+    .skill-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255,77,0,0.08);
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .skill-name { font-weight: 600; }
+    .skill-pct { color: var(--accent); font-size: 13px; font-weight: 700; }
+
+    .skill-bar-track {
+      height: 5px;
+      background: var(--surface2);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      border-radius: 3px;
+      width: 0;
+      transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .skills-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .tag:hover {
+      border-color: var(--accent3);
+      color: var(--accent3);
+      background: rgba(0,85,255,0.04);
+    }
+
+    /* ── Timeline ── */
+    .timeline {
+      position: relative;
+      padding-left: 36px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px; top: 10px; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+      cursor: pointer;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -30px; top: 10px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2.5px solid var(--accent);
+      background: var(--bg);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .timeline-item.open::before {
+      background: var(--accent);
+      transform: scale(1.2);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .timeline-degree {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .timeline-year {
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255,77,0,0.08);
+      color: var(--accent);
+      border: 1.5px solid rgba(255,77,0,0.2);
+      border-radius: 20px;
+      padding: 4px 12px;
+    }
+
+    .timeline-school {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 4px 0 0;
+    }
+
+    .timeline-body {
+      display: none;
+      margin-top: 14px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .timeline-toggle { float: right; font-size: 12px; color: var(--accent); }
+
+    /* ── Projets React ── */
+    #projects-root {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── Contact ── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 18px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255,77,0,0.08);
+    }
+
+    .form-group input.error,
+    .form-group textarea.error { border-color: #e24b4a; }
+
+    .form-group .err-msg {
+      font-size: 12px;
+      color: #e24b4a;
+      display: none;
+    }
+
+    .form-group .err-msg.show { display: block; }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 32px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255,77,0,0.28);
+    }
+
+    .success-msg {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0,194,142,0.1);
+      border: 1.5px solid rgba(0,194,142,0.3);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: var(--accent4);
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 16px;
+    }
+
+    .success-msg.show { display: flex; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--muted);
+      font-size: 13px;
+      background: var(--surface);
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── Separators ── */
+    .section-sep {
+      max-width: 960px;
+      margin: 0 auto;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <!-- ↓↓ MODIFIEZ VOS INITIALES ICI ↓↓ -->
+  <div class="nav-logo"><span>N</span>ouhaila EL Moetaref</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Accueil</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#education">Formation</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+>
+<main>
+
+  <!-- ══ HERO ══════════════════════════════════════════ -->
+  <section id="hero">
+    <canvas id="three-canvas"></canvas>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <!-- ↓↓ MODIFIEZ LE BADGE ICI ↓↓ -->
+        <div class="hero-tag">
+          <span class="dot"></span>
+          Disponible pour stages &amp; alternances
+        </div>
+
+        <!-- ↓↓ MODIFIEZ VOTRE PRÉNOM ET NOM ICI ↓↓ -->
+        <h1>
+          <span id="first-name-el"></span>
+          <span class="name-accent" id="last-name-el"></span>
+        </h1>
+
+        <!-- ↓↓ MODIFIEZ VOTRE TITRE ICI ↓↓ -->
+        <p class="hero-subtitle">Étudiant·e en Licence Informatique L2 · Designer & Développeur·se Créatif·ve</p>
+
+        <div class="hero-contacts">
+          <!-- ↓↓ MODIFIEZ VOS COORDONNÉES ICI ↓↓ -->
+          <a href="mailto:n.eloetaref1037@uca.ac.ma" class="contact-pill">
+            <i class="fa-solid fa-envelope"></i> n.elmoetaref1037@uca.ac.ma
+          </a>
+          <a href="www.linkedin.com/in/nouhaila-el-moetaref-53707b3b9" target="_blank" class="contact-pill">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+          </a>
+<a href="https://github.com/username" target="_blank" class="contact-pill"> <i class="fa-brands fa-github"></i> GitHub </a>
+             
+          </a>
+          
+        </div>
+      </div>
+
+      <!-- ↓↓ REMPLACEZ src PAR LE CHEMIN DE VOTRE PHOTO ↓↓ -->
+      <!-- Pour utiliser une vraie photo: <img src="photo.jpg" alt="Votre Nom" /> à la place de l'icône -->
+      <div class="hero-photo-wrap">
+  <div class="hero-photo">
+    <img src="im2.png" alt="my photo">
+  </div>
+
+  <div class="photo-badge">Open to work</div>
+</div>
+  </section>
+
+  <!-- ══ À PROPOS ══════════════════════════════════════ -->
+  <section id="about" class="reveal">
+    <p class="section-label">Qui suis-je</p>
+    <h2 class="section-title">À propos</h2>
+    <div class="about-grid">
+      <!-- ↓↓ MODIFIEZ VOTRE BIO ICI ↓↓ -->
+      <p class="about-bio">
+Étudiante passionnée par l’informatique et le développement web, je crée des projets modernes mêlant design et programmation.
+J’ai réalisé plusieurs projets pratiques, notamment un jeu 2D en C++ avec SFML, un site e-commerce ainsi qu’un site d’exercices de mathématiques et physique.
+Curieuse et créative, j’aime apprendre de nouvelles technologies et développer des interfaces interactives, responsives et intuitives.
+Mon objectif est de continuer à progresser dans le développement logiciel et web tout en participant à des projets innovants.
+</p>
+        
+        
+      <div class="about-facts">
+        <!-- ↓↓ MODIFIEZ VOS INFOS PERSONNELLES ICI ↓↓ -->
+        <div class="fact-card">
+          <div class="label">Localisation</div>
+          <div class="value"><i class="fa-solid fa-location-dot" style="color:var(--accent2)"></i> Dakhla, Maroc</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">Formation</div>
+          <div class="value">Licence Informatique L2</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">Langues</div>
+          <div class="value">Français · Anglais (B2) · Arabe</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">Centres d'intérêt</div>
+          <div class="value">Photographie · Motion Design · </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-sep" />
+
+  <!-- ══ COMPÉTENCES ═══════════════════════════════════ -->
+  <section id="skills" class="reveal">
+    <p class="section-label">Savoir-faire</p>
+    <h2 class="section-title">Compétences</h2>
+
+    <!-- ↓↓ MODIFIEZ VOS COMPÉTENCES ET NIVEAUX ICI ↓↓ -->
+    <div class="skills-grid" id="skills-bars"></div>
+
+    <!-- ↓↓ MODIFIEZ VOS OUTILS / TAGS ICI ↓↓ -->
+    <div class="skills-tags">
+      <span class="tag">Figma</span>
+      <span class="tag">Adobe XD</span>
+      <span class="tag">Illustrator</span>
+      <span class="tag">Git</span>
+      <span class="tag">VS Code</span>
+      <span class="tag">Linux</span>
+      <span class="tag">Responsive Design</span>
+      <span class="tag">REST APIs</span>
+      <span class="tag">SQL</span>
+      <span class="tag">Node.js</span>
+      <span class="tag">Python</span>
+      <span class="tag">After Effects</span>
+    </div>
+  </section>
+
+  <hr class="section-sep" />
+
+  <!-- ══ FORMATION ═════════════════════════════════════ -->
+  <section id="education" class="reveal">
+    <p class="section-label">Parcours académique</p>
+    <h2 class="section-title">Formation</h2>
+
+    <!-- ↓↓ MODIFIEZ VOTRE PARCOURS ICI ↓↓ -->
+    <div class="timeline" id="timeline">
+
+      <div class="timeline-item" data-index="0">
+        <div class="timeline-header">
+          <h3 class="timeline-degree">Licence Informatique (L2) <span class="timeline-toggle"><i class="fa-solid fa-chevron-down"></i></span></h3>
+          <span class="timeline-year">encore</span>
+        </div>
+        <p class="timeline-school">Fssm-Marakech</p>
+        <div class="timeline-body">
+          Formation approfondie en algorithmique, structures de données, programmation orientée objet (Java, Python),
+          bases de données relationnelles et développement web. Participation à des projets en binôme et en équipe.
+        </div>
+      </div>
+
+      <div class="timeline-item" data-index="1">
+        <div class="timeline-header">
+          <h3 class="timeline-degree">MIP (L1) <span class="timeline-toggle"><i class="fa-solid fa-chevron-down"></i></span></h3>
+          <span class="timeline-year">obtenu</span>
+        </div>
+        <p class="timeline-school">Fssm-Marakech</p>
+        <div class="timeline-body">
+          Étudiant en filière MIP (Mathématiques, Informatique et Physique), je suis en formation dans les disciplines scientifiques fondamentales et le développement de compétences analytiques et informatiques. 
+        </div>
+      </div>
+
+      <div class="timeline-item" data-index="2">
+        <div class="timeline-header">
+          <h3 class="timeline-degree">Baccalauréat sciences physiques <span class="timeline-toggle"><i class="fa-solid fa-chevron-down"></i></span></h3>
+          <span class="timeline-year">obtenu</span>
+        </div>
+        <p class="timeline-school">Ibno rochd-Dakhla</p>
+        <div class="timeline-body">
+          En terminale scientifique, spécialité physique, j’étudie les concepts de base en physique, mathématiques et sciences, et cela me prépare aux études supérieures.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-sep" />
+
+  <!-- ══ PROJETS (React) ═══════════════════════════════ -->
+  <section id="projects" class="reveal">
+    <p class="section-label">Réalisations</p>
+    <h2 class="section-title">Expériences &amp; Projets</h2>
+    <div id="projects-root"></div>
+  </section>
+
+  <hr class="section-sep" />
+
+  <!-- ══ CONTACT (React) ══════════════════════════════ -->
+  <section id="contact" class="reveal">
+    <p class="section-label">Me contacter</p>
+    <h2 class="section-title">Contact</h2>
+    <div id="contact-root"></div>
+  </section>
+
+</main>
+
+<footer>
+  Fait avec <i class="fa-solid fa-heart" style="color:var(--accent)"></i> 2026-2027
+</footer>
+
+
+
+<script>
+
+const FIRST_NAME = "Nouhaila";   
+const LAST_NAME  = "EL Moetaref";     
+
+function typeWriter(el, text, speed, delay, cb) {
+  let i = 0;
+  const cursor = document.createElement('span');
+  cursor.className = 'typewriter-cursor';
+  el.appendChild(cursor);
+
+  setTimeout(() => {
+    const timer = setInterval(() => {
+      el.insertBefore(document.createTextNode(text[i]), cursor);
+      i++;
+      if (i >= text.length) {
+        clearInterval(timer);
+        cursor.remove();
+        if (cb) cb();
+      }
+    }, speed);
+  }, delay);
+}
+
+window.addEventListener('load', () => {
+  const fn = document.getElementById('first-name-el');
+  const ln = document.getElementById('last-name-el');
+  typeWriter(fn, FIRST_NAME, 90, 400, () => {
+    fn.innerHTML += ' ';
+    typeWriter(ln, LAST_NAME, 90, 0, null);
+  });
+});
+</script>
+
+
+<!-- ══════════════════════════════════════════════════
+     THREE.JS — Animation 3D Hero
+═══════════════════════════════════════════════════ -->
+<script>
+(function () {
+  const canvas = document.getElementById('three-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0xffffff, 1);
+
+  const scene  = new THREE.Scene();
+  scene.background = new THREE.Color(0xffffff);
+  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
+  camera.position.set(0, 0, 18);
+
+  function resize() {
+    const w = canvas.parentElement.clientWidth;
+    const h = canvas.parentElement.clientHeight || window.innerHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  /* Floating geometric objects */
+  const objects = [];
+  const palette = [0xff4d00, 0xff9500, 0x0055ff, 0x00c28e, 0x0a0a0a, 0xff4d00];
+
+  const shapes = [
+    new THREE.IcosahedronGeometry(1.1, 0),
+    new THREE.OctahedronGeometry(1.0, 0),
+    new THREE.TetrahedronGeometry(1.0, 0),
+    new THREE.BoxGeometry(1.2, 1.2, 1.2),
+    new THREE.IcosahedronGeometry(0.7, 0),
+    new THREE.OctahedronGeometry(0.8, 0),
+    new THREE.TetrahedronGeometry(1.2, 0),
+    new THREE.BoxGeometry(0.9, 0.9, 0.9),
+    new THREE.IcosahedronGeometry(1.4, 0),
+    new THREE.OctahedronGeometry(0.6, 0),
+    new THREE.TetrahedronGeometry(0.8, 0),
+    new THREE.BoxGeometry(1.5, 1.5, 1.5),
+  ];
+
+  shapes.forEach((geo, i) => {
+    const mat = new THREE.MeshStandardMaterial({
+      color: palette[i % palette.length],
+      wireframe: i % 3 === 0,
+      roughness: 0.4,
+      metalness: 0.1,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(
+      (Math.random() - 0.5) * 28,
+      (Math.random() - 0.5) * 18,
+      (Math.random() - 0.5) * 8 - 4
+    );
+    mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+    objects.push({
+      mesh,
+      rotSpeed: { x: (Math.random() - 0.5) * 0.008, y: (Math.random() - 0.5) * 0.012 },
+      floatSpeed: Math.random() * 0.4 + 0.2,
+      floatAmp: Math.random() * 0.4 + 0.2,
+      initY: mesh.position.y,
+    });
+    scene.add(mesh);
+  });
+
+  /* Lights */
+  const amb = new THREE.AmbientLight(0xffffff, 0.6);
+  scene.add(amb);
+  const dir = new THREE.DirectionalLight(0xff4d00, 1.2);
+  dir.position.set(5, 8, 5);
+  scene.add(dir);
+  const dir2 = new THREE.DirectionalLight(0x0055ff, 0.8);
+  dir2.position.set(-6, -4, 3);
+  scene.add(dir2);
+
+  /* Mouse parallax */
+  let mx = 0, my = 0;
+  window.addEventListener('mousemove', e => {
+    mx = (e.clientX / window.innerWidth  - 0.5) * 0.6;
+    my = (e.clientY / window.innerHeight - 0.5) * 0.4;
+  });
+
+  let t = 0;
+  (function animate() {
+    requestAnimationFrame(animate);
+    t += 0.01;
+    objects.forEach(o => {
+      o.mesh.rotation.x += o.rotSpeed.x;
+      o.mesh.rotation.y += o.rotSpeed.y;
+      o.mesh.position.y = o.initY + Math.sin(t * o.floatSpeed) * o.floatAmp;
+    });
+    camera.position.x += (mx - camera.position.x) * 0.04;
+    camera.position.y += (-my - camera.position.y) * 0.04;
+    renderer.render(scene, camera);
+  })();
+})();
+</script>
+
+
+<!-- ══════════════════════════════════════════════════
+     JQUERY — Interactivité DOM
+═══════════════════════════════════════════════════ -->
+<script>
+$(function () {
+
+  /* ── 1. Nav active link ── */
+  const sections = $('section[id]');
+  const navLinks  = $('.nav-links a');
+
+  $(window).on('scroll', function () {
+    const scrollY = $(this).scrollTop() + 90;
+    sections.each(function () {
+      const top    = $(this).offset().top;
+      const height = $(this).outerHeight();
+      if (scrollY >= top && scrollY < top + height) {
+        navLinks.removeClass('active');
+        $(`.nav-links a[href="#${$(this).attr('id')}"]`).addClass('active');
+      }
+    });
+  });
+
+  /* ── 2. Skill bars ── */
+  /* ↓↓ MODIFIEZ VOS COMPÉTENCES ET POURCENTAGES ICI ↓↓ */
+  const skills = [
+    { name: 'HTML5 / CSS3',   pct: 88 },
+    { name: 'JavaScript',     pct: 75 },
+    { name: 'Figma / UI Design', pct: 80 },
+    { name: 'React',          pct: 60 },
+    { name: 'Python',         pct: 72 },
+    { name: 'Adobe Suite',    pct: 65 },
+    { name: 'SQL',            pct: 68 },
+    { name: 'Git / GitHub',   pct: 82 },
+  ];
+
+  skills.forEach(function (s) {
+    $('#skills-bars').append(`
+      <div class="skill-item">
+        <div class="skill-header">
+          <span class="skill-name">${s.name}</span>
+          <span class="skill-pct">${s.pct}%</span>
+        </div>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" data-pct="${s.pct}"></div>
+        </div>
+      </div>
+    `);
+  });
+
+  /* ── 3. Animate bars ── */
+  function animateBars() {
+    const sectionTop = $('#skills').offset().top;
+    const windowBot  = $(window).scrollTop() + $(window).height();
+    if (windowBot > sectionTop + 80 && !$('#skills').hasClass('animated')) {
+      $('#skills').addClass('animated');
+      $('.skill-bar-fill').each(function () {
+        $(this).css('width', $(this).data('pct') + '%');
+      });
+    }
+  }
+  $(window).on('scroll', animateBars);
+  animateBars();
+
+  /* ── 4. Timeline accordion ── */
+  $('#timeline').on('click', '.timeline-item', function () {
+    const $item = $(this);
+    const $body = $item.find('.timeline-body');
+    const $icon = $item.find('.fa-chevron-down, .fa-chevron-up');
+
+    if ($item.hasClass('open')) {
+      $body.slideUp(240);
+      $item.removeClass('open');
+      $icon.removeClass('fa-chevron-up').addClass('fa-chevron-down');
+    } else {
+      $('.timeline-item.open .timeline-body').slideUp(240);
+      $('.timeline-item.open').removeClass('open')
+        .find('.fa-chevron-up').removeClass('fa-chevron-up').addClass('fa-chevron-down');
+      $body.slideDown(260);
+      $item.addClass('open');
+      $icon.removeClass('fa-chevron-down').addClass('fa-chevron-up');
+    }
+  });
+
+  /* ── 5. Scroll reveal ── */
+  function revealOnScroll() {
+    $('.reveal').each(function () {
+      if ($(window).scrollTop() + $(window).height() > $(this).offset().top + 60)
+        $(this).addClass('visible');
+    });
+  }
+  $(window).on('scroll', revealOnScroll);
+  revealOnScroll();
+
+});
+</script>
+
+
+<!-- ══════════════════════════════════════════════════
+     REACT — ProjectCard & ContactForm
+     ↓↓ MODIFIEZ VOS PROJETS ICI ↓↓
+═══════════════════════════════════════════════════ -->
+<script type="text/babel">
+const projects = [
+  {
+    id: 1,
+    title: "Jeu 2D en C++ & SFML",
+    description: "Développement d’un jeu 2D interactif avec C++ et SFML. Gestion des mouvements, collisions, animations et interface graphique avec une logique de gameplay dynamique.",
+    techs: ["C++", "SFML", "POO", "Game Development"],
+    github: "https://github.com/nouhailaELMoetraref",
+    demo: "",
+    color: "#ff4d00",
+    icon: "fa-solid fa-gamepad",
+  },
+
+  {
+    id: 2,
+    title: "Site E-commerce",
+    description: "Création d’un site e-commerce responsive avec une interface moderne permettant l’affichage des produits, la navigation entre catégories et une expérience utilisateur fluide.",
+    techs: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
+    github: "https://github.com/nouhailaELMoetraref",
+    demo: "",
+    color: "#0055ff",
+    icon: "fa-solid fa-cart-shopping",
+  },
+
+  {
+    id: 3,
+    title: "Plateforme d’Exercices Math & Physique",
+    description: "Développement d’un site éducatif proposant des exercices et contenus en mathématiques et physique avec une interface simple et intuitive pour les étudiants.",
+    techs: ["HTML", "CSS", "JavaScript", "Education"],
+    github: "https://github.com/nouhailaELMoetraref",
+    demo: "",
+    color: "#00c28e",
+    icon: "fa-solid fa-book",
+  },
+];
+const TechBadge = ({ label }) => (
+  <span style={{
+    background: 'var(--surface)',
+    color: 'var(--muted)',
+    border: '1.5px solid var(--border)',
+    borderRadius: '6px',
+    padding: '3px 10px',
+    fontSize: '12px',
+    fontWeight: 600,
+  }}>
+    {label}
+  </span>
+);
+
+const ProjectCard = ({ title, description, techs, github, demo, icon, color }) => {
+  const [hov, setHov] = React.useState(false);
+  return (
+    <div style={{
+      background: hov ? '#fafaf8' : '#fff',
+      border: `1.5px solid ${hov ? color : 'var(--border)'}`,
+      borderRadius: '20px',
+      padding: '24px',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '14px',
+      transition: 'all 0.22s',
+      transform: hov ? 'translateY(-4px)' : 'none',
+      boxShadow: hov ? `0 12px 32px ${color}22` : 'none',
+      cursor: 'default',
+    }}
+      onMouseEnter={() => setHov(true)}
+      onMouseLeave={() => setHov(false)}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{
+          width: 44, height: 44,
+          background: `${color}15`,
+          borderRadius: '12px',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          color: color, fontSize: '18px', flexShrink: 0,
+        }}>
+          <i className={icon}></i>
+        </div>
+        <h3 style={{
+          fontFamily: 'var(--font-head)',
+          fontSize: '1.15rem',
+          fontWeight: 700,
+          letterSpacing: '-0.02em',
+        }}>
+          {title}
+        </h3>
+      </div>
+
+      <p style={{ fontSize: '14px', color: 'var(--muted)', lineHeight: 1.75, flex: 1 }}>
+        {description}
+      </p>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+        {techs.map(t => <TechBadge key={t} label={t} />)}
+      </div>
+
+      <div style={{ display: 'flex', gap: '10px', marginTop: '4px' }}>
+        {github && (
+          <a href={github} target="_blank" rel="noopener noreferrer" style={{
+            display: 'inline-flex', alignItems: 'center', gap: '6px',
+            background: 'var(--surface)', color: 'var(--muted)',
+            border: '1.5px solid var(--border)', borderRadius: '10px',
+            padding: '8px 16px', fontSize: '13px', fontWeight: 600,
+            textDecoration: 'none', transition: 'color 0.2s',
+          }}>
+            <i className="fa-brands fa-github"></i> Code
+          </a>
+        )}
+        {demo && (
+          <a href={demo} target="_blank" rel="noopener noreferrer" style={{
+            display: 'inline-flex', alignItems: 'center', gap: '6px',
+            background: `${color}12`, color: color,
+            border: `1.5px solid ${color}40`, borderRadius: '10px',
+            padding: '8px 16px', fontSize: '13px', fontWeight: 600,
+            textDecoration: 'none',
+          }}>
+            <i className="fa-solid fa-arrow-up-right-from-square"></i> Démo
+          </a>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const ContactForm = () => {
+  const [values, setValues] = React.useState({ nom: '', email: '', message: '' });
+  const [errors, setErrors] = React.useState({});
+  const [sent, setSent]     = React.useState(false);
+
+  const validate = () => {
+    const e = {};
+    if (!values.nom.trim())     e.nom     = 'Veuillez saisir votre nom.';
+    if (!values.email.trim())   e.email   = 'Veuillez saisir votre email.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))
+                                e.email   = "Format d'email invalide.";
+    if (!values.message.trim()) e.message = 'Veuillez saisir votre message.';
+    return e;
+  };
+
+  const handleChange = e => {
+    setValues({ ...values, [e.target.name]: e.target.value });
+    if (errors[e.target.name]) setErrors({ ...errors, [e.target.name]: '' });
+  };
+
+  const handleSubmit = e => {
+    e.preventDefault();
+    const errs = validate();
+    if (Object.keys(errs).length) { setErrors(errs); return; }
+    setSent(true);
+    setValues({ nom: '', email: '', message: '' });
+    setErrors({});
+  };
+
+  const Field = ({ id, label, type = 'text', full = false, isTextarea = false }) => (
+    <div className={`form-group${full ? ' full' : ''}`}>
+      <label htmlFor={id}>{label}</label>
+      {isTextarea
+        ? <textarea id={id} name={id} value={values[id]} onChange={handleChange} className={errors[id] ? 'error' : ''} />
+        : <input id={id} name={id} type={type} value={values[id]} onChange={handleChange} className={errors[id] ? 'error' : ''} />
+      }
+      {errors[id] && <span className="err-msg show">{errors[id]}</span>}
+    </div>
+  );
+
+  return (
+    <form onSubmit={handleSubmit} noValidate>
+      <div className="form-grid">
+        <Field id="nom"     label="Nom complet" />
+        <Field id="email"   label="Adresse email" type="email" />
+        <Field id="message" label="Message" full isTextarea />
+      </div>
+      <button type="submit" className="btn-submit">
+        <i className="fa-solid fa-paper-plane"></i> Envoyer le message
+      </button>
+      {sent && (
+        <div className="success-msg show">
+          <i className="fa-solid fa-circle-check"></i>
+          Message envoyé avec succès. Je vous répondrai bientôt !
+        </div>
+      )}
+    </form>
+  );
+};
+
+const App = () => (
+  <>
+    {projects.map(p => <ProjectCard key={p.id} {...p} />)}
+  </>
+);
+
+ReactDOM.createRoot(document.getElementById('projects-root')).render(<App />);
+ReactDOM.createRoot(document.getElementById('contact-root')).render(<ContactForm />);
+</script>
+
+</body>
+</html>
